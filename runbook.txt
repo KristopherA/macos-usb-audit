@@ -1,5 +1,5 @@
-MACOS USB AUDIT - RUNBOOK (DRAFT)
-=================================
+MACOS USB AUDIT - RUNBOOK
+=========================
 Script:   macos-usb-audit.sh, version 0.1.0
 Audience: the system administrator (the examiner) who runs the script
 The checks were static only. Nobody has run the script on a real Mac.
