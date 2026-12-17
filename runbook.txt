@@ -1,0 +1,123 @@
+MACOS USB AUDIT - RUNBOOK (DRAFT)
+=================================
+Script:   macos-usb-audit.sh, version 0.1.0
+Audience: the system administrator (the examiner) who runs the script
+The checks were static only. Nobody has run the script on a real Mac.
+All examples use placeholder values, such as "alice" and CASE-0001.
+
+1. PURPOSE AND LIMITS
+---------------------
+The script collects evidence from one macOS 13 or later Mac about removable media
+and USB devices. It also collects the history of mounted volumes. It writes one
+plain-text report, the raw exports, a SHA-256 manifest and a collection log. It
+reads the target Mac only. It changes nothing and sends no data over the network.
+It does not read file contents on any volume.
+Limits of the evidence:
+- The evidence shows that a device or a volume was connected to the Mac. It does
+  not show who connected it.
+- The script finds events by matching phrases in the unified log. The wording of
+  these phrases can vary between macOS versions. This matching is unproven on a
+  real Mac.
+- Log retention: macOS keeps logs for a limited time. A missing event can mean
+  that the log was rotated, not that nothing was connected.
+- Clock skew: the event times come from the clock of the Mac. If the clock was
+  wrong or changed, the times can be wrong.
+
+2. AUTHORIZATION
+----------------
+WARNING: Do not run the script without written approval.
+1. Get written approval before you run the script.
+2. Record the case ID, the examiner name and the approval reference.
+3. Record the host and the date range.
+4. Follow company policy and local law.
+5. Collect only the data that the approval allows.
+
+3. PREPARE
+----------
+3.1 External media
+1. Use external media formatted as APFS or exFAT.
+2. Make a new case folder on the media, for example /Volumes/EVIDENCE/CASE-0001.
+3.2 Full Disk Access for Terminal
+Without Full Disk Access, the script cannot read the unified log. The run
+continues, but the report lists the sources that the script could not read.
+1. Open System Settings.
+2. Select Privacy & Security, then Full Disk Access.
+3. Turn on Terminal. If Terminal is not in the list, add it with the + button.
+4. Quit Terminal and open it again.
+3.3 Copy and verify the script
+1. Copy macos-usb-audit.sh and conf/usb-audit.conf.example to the external media.
+2. Put them in a folder that is separate from the case folder.
+3. In Terminal, go to that folder.
+4. Run: shasum -a 256 macos-usb-audit.sh
+5. Compare the result with the release SHA-256.
+6. If the two values are different, stop. Do not run the script.
+
+4. CONFIGURE
+------------
+1. Copy conf/usb-audit.conf.example to a new file, for example case-0001.conf.
+2. Edit the new file.
+The config has one key=value pair on each line. Lines that start with # are
+comments. A command-line option overrides the same key in the file.
+  KEY         MEANING                                   DEFAULT
+  CASE_ID     case ID; letters, digits, dot, _ and -    CASE-UNSET
+  EXAMINER    name of the examiner                      (not given)
+  AUTH_REF    reference of the written approval         (not given)
+  OUTPUT_DIR  output folder, required                   (none)
+  TIMEZONE    IANA name, for example UTC                the timezone of the Mac
+  DATE_FROM   start date, YYYY-MM-DD                    30 days including today
+  DATE_TO     end date, YYYY-MM-DD                      today
+Options: --config FILE, --output-dir DIR, --case-id ID, --examiner NAME,
+--auth-ref REF, --date-from YYYY-MM-DD, --date-to YYYY-MM-DD, --timezone ZONE,
+--version, --help.
+The output folder must not be under /Users, /var/root or /private/var/root.
+The check ignores case. A path that starts with ~ is refused.
+
+5. RUN
+------
+1. Connect the external media to the Mac.
+2. Open Terminal.
+3. Go to the folder that contains the script.
+4. Run:
+     sudo ./macos-usb-audit.sh --config case-0001.conf --output-dir /Volumes/EVIDENCE/CASE-0001
+5. Wait until the script prints "report written to".
+6. Read the exit code: echo $?
+   0  The run completed.
+   1  The script did not run as root.
+   2  An input or a check failed (bad option, refused output folder, macOS below 13).
+   3  Redaction failed. The script removed the unredacted raw file and stopped.
+7. If the exit code is 3, examine the error message. Do not use the output.
+
+6. HASH
+-------
+Each run makes a new folder <CASE_ID>_<host>_<UTC stamp>/ in the output folder.
+1. Go to the new folder.
+2. Run: shasum -a 256 -c manifest-sha256.txt
+3. Make sure that each line ends with OK.
+4. Record the SHA-256 values on the custody record.
+5. Keep the output folder read-only after the collection.
+
+7. READ THE REPORT
+------------------
+1. Open report.txt.
+2. Check the header: case ID, examiner, authorization reference, host, serial,
+   macOS version and build, script version and SHA-256.
+3. Check the parameters: timezone, date range and padded log window.
+4. Read the summary: devices connected now, volumes mounted now, log events in
+   the date range, and log events per day.
+5. Read the timeline. It is in time order. Each row shows local time, UTC time,
+   source, device or volume, and event. Rows at the collection time show the
+   devices and volumes that are connected or mounted now.
+6. Read the list of unread sources. If a source is listed, the evidence from
+   that source is missing.
+7. Read the caveats.
+8. Compare the timeline with the raw exports in raw/ if necessary.
+9. Read collection-log.txt for the custody record: who ran the script, start and
+   end times (local and UTC), host, serial, macOS version and build, script
+   version and SHA-256, and the command line.
+
+Sources:
+  unified-log   USB device attach and detach, disk mount and unmount
+  usb           USB devices connected now (system_profiler SPUSBDataType)
+  thunderbolt   Thunderbolt devices connected now (SPThunderboltDataType)
+  diskutil      disks and volumes, from diskutil list -plist and diskutil info
+  volumes       the volumes listed in /Volumes

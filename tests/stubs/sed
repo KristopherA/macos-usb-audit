@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stub for sed(1): fails when MUA_STUB_SED_FAIL=1 and the script is redacting.
+if [ "${MUA_STUB_SED_FAIL:-0}" = 1 ]; then
+  for a in "$@"; do
+    case "$a" in *REDACTED*) echo "sed: stub failure" >&2; exit 1 ;; esac
+  done
+fi
+exec /usr/bin/sed "$@"

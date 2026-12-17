@@ -1,0 +1,10 @@
+   Device Identifier:         disk3s1
+   Device Node:               /dev/disk3s1
+   Whole:                     No
+
+   Volume Name:               Macintosh HD - Data
+   Mounted:                   Yes
+   Mount Point:               /System/Volumes/Data
+
+   File System Personality:   APFS
+   Protocol:                  Apple Fabric

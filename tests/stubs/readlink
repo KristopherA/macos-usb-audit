@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stub for readlink(1): reports the Mac system timezone as UTC.
+if [ "$1" = /etc/localtime ]; then echo /usr/share/zoneinfo/UTC; exit 0; fi
+exec /usr/bin/readlink "$@"

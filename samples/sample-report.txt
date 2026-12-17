@@ -1,0 +1,71 @@
+MACOS USB AUDIT REPORT
+======================
+
+Case ID:                   CASE-0001
+Examiner:                  alice
+Authorization reference:   AUTH-0001
+Run by:                    root
+Start (local):             2026-12-17 01:57:16 +0000
+Start (UTC):               2026-12-17T01:57:16Z
+Host name:                 mac-test-01.example.test
+Serial number:             C02TESTSERIAL
+macOS version:             14.6.1 (23G93)
+Script version:            0.1.0
+Script SHA-256:            e9ececf1d0ad687084573916a61e6c543eea86bb2b1281d57de22b44e52aa36a
+Command line:              macos-usb-audit.sh --config fixtures/test.conf --output-dir /Volumes/EVIDENCE/out --date-from 2026-11-01 --date-to 2026-11-30
+
+PARAMETERS
+----------
+Timezone:                  UTC (configured)
+Mac system timezone:       UTC
+Date from:                 2026-11-01
+Date to:                   2026-11-30
+Log window (padded 2 days): 2026-10-30 to 2026-12-02
+
+SUMMARY
+-------
+USB devices connected now:           1
+Thunderbolt devices connected now:   1
+Devices connected now (total):       2
+Volumes mounted now (diskutil):      3
+Volumes listed in /Volumes:          2
+Log events in date range:            6
+
+Log events per day (local date)
+  2026-11-03   4
+  2026-11-07   2
+
+TIMELINE
+--------
+LOCAL TIME                 UTC TIME              SOURCE         DEVICE OR VOLUME             EVENT
+2026-11-03 09:15:01 +0000  2026-11-03T09:15:01Z  unified-log    Example Stick                USB attach
+2026-11-03 09:15:03 +0000  2026-11-03T09:15:03Z  unified-log    EXAMPLE                      mount
+2026-11-03 17:40:00 +0000  2026-11-03T17:40:00Z  unified-log    EXAMPLE                      unmount
+2026-11-03 17:40:02 +0000  2026-11-03T17:40:02Z  unified-log    Example Stick                USB detach
+2026-11-07 11:20:00 +0000  2026-11-07T11:20:00Z  unified-log    Backup Drive                 USB attach
+2026-11-07 11:20:04 +0000  2026-11-07T11:20:04Z  unified-log    BACKUP                       mount
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  usb            Example Stick                connected now
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  thunderbolt    Example Dock                 connected now
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  diskutil       Macintosh HD (disk0s1)       mounted now at /, APFS, Apple Fabric
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  diskutil       Macintosh HD - Data (disk3s1) mounted now at /System/Volumes/Data, APFS, Apple Fabric
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  diskutil       EXAMPLE (disk4s1)            mounted now at /Volumes/EXAMPLE, ExFAT, USB
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  volumes        EXAMPLE                      listed in /Volumes
+2026-12-17 01:57:16 +0000  2026-12-17T01:57:16Z  volumes        Macintosh HD                 listed in /Volumes
+
+UNREAD SOURCES
+--------------
+  (none)
+
+CAVEATS
+-------
+- The evidence shows that a device or a volume was connected to the Mac.
+  It does not show who connected it.
+- The script finds events by matching phrases in the unified log. The
+  wording of these phrases can vary between macOS versions. This matching
+  is unproven on a real Mac.
+- Log retention: macOS keeps logs for a limited time. A missing event can
+  mean that the log was rotated, not that nothing was connected.
+- Clock skew: event times come from the clock of the Mac. If the clock was
+  wrong or changed, the times can be wrong.
+- Rows marked "now" show the state at collection time only.
+- The script does not read file contents on any volume.

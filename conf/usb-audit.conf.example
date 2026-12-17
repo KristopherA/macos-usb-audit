@@ -1,0 +1,13 @@
+# Example configuration for macos-usb-audit (placeholder values).
+# One key=value on each line. Lines that start with # are comments.
+# The command line overrides each key.
+CASE_ID=CASE-0001
+EXAMINER=alice
+AUTH_REF=AUTH-0001
+# Output folder, required. Use external media or a path that is not a home folder.
+OUTPUT_DIR=
+# IANA name. Empty means the timezone of the Mac.
+TIMEZONE=UTC
+# Optional, YYYY-MM-DD. Empty means the last 30 days, including today.
+DATE_FROM=
+DATE_TO=

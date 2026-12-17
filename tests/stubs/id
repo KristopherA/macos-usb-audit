@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stub for id(1). MUA_STUB_UID sets the reported uid.
+if [ "$1" = "-u" ]; then echo "${MUA_STUB_UID:-501}"; exit 0; fi
+if [ "${MUA_STUB_UID:-501}" = "0" ]; then echo root; else echo alice; fi

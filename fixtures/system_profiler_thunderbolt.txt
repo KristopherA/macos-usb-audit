@@ -1,0 +1,27 @@
+Thunderbolt/USB4:
+
+    Thunderbolt/USB4 Bus 0:
+
+      Vendor Name: Apple Inc.
+      Device Name: MacBook Pro
+      UID: 0x0000000000000001
+      Route String: 0
+      Domain UUID: 00000000-0000-0000-0000-000000000001
+      Port:
+          Status: No device connected
+          Link Status: 0x100
+          Port Micro Firmware Version: 0.0.0
+
+        Example Dock:
+
+          Vendor Name: Example Corp
+          Device Name: Example Dock
+          Vendor ID: 0x0001
+          Device ID: 0x0002
+          UID: 0x0000000000000002
+          Route String: 1
+          Firmware Version: 1.0.0
+          Port (Upstream):
+              Status: Device connected
+              Link Status: 0x2
+              Speed: Up to 40 Gb/s

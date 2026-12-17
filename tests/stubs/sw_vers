@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stub for sw_vers(1). MUA_STUB_MACOS sets the product version.
+V="${MUA_STUB_MACOS:-14.6.1}"
+case "$1" in
+  -productVersion) echo "$V" ;;
+  -buildVersion) echo "23G93" ;;
+  *) printf 'ProductName:\t\tmacOS\nProductVersion:\t\t%s\nBuildVersion:\t\t23G93\n' "$V" ;;
+esac

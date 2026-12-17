@@ -1,0 +1,10 @@
+Timestamp                       Ty Process[PID:TID]
+2026-10-29 10:00:00.000000+0000  I  kernel[0:1a2b] USBMSC: USB device attached: "Old Stick" (before range, padding)
+2026-11-03 09:15:01.123456+0000  Df kernel[0:1a2b] USBMSC: USB device attached: "Example Stick" serial 0000TEST0001
+2026-11-03 09:15:03.000000+0000  I  diskarbitrationd[80:2b2c] mounted volume "EXAMPLE" (/dev/disk4s1) at /Volumes/EXAMPLE
+2026-11-03 17:40:00.000000+0000  I  diskarbitrationd[80:2b2c] unmounted volume "EXAMPLE" (/dev/disk4s1)
+2026-11-03 17:40:02.000000+0000  Df kernel[0:1a2b] USBMSC: USB device detached: "Example Stick"
+2026-11-07 11:20:00.000000+0000  Df kernel[0:1a2b] USBMSC: USB device attached: "Backup Drive"
+2026-11-07 11:20:04.000000+0000  I  diskarbitrationd[80:2b2c] mounted volume "BACKUP" (/dev/disk5s1) at /Volumes/BACKUP
+2026-11-15 08:00:00.000000+0000  I  kernel[0:1a2b] IOUSBHostDevice: unrelated USB power message
+2026-12-03 10:00:00.000000+0000  I  kernel[0:1a2b] USBMSC: USB device attached: "Late Stick" (after range, padding)

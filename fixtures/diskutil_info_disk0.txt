@@ -1,0 +1,10 @@
+   Device Identifier:         disk0
+   Device Node:               /dev/disk0
+   Whole:                     Yes
+   Device / Media Name:       APPLE SSD
+
+   Volume Name:               Not applicable (no file system)
+   Mounted:                   No
+
+   Protocol:                  Apple Fabric
+   Internal:                  Yes

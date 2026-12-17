@@ -1,0 +1,13 @@
+   Device Identifier:         disk4s1
+   Device Node:               /dev/disk4s1
+   Whole:                     No
+   Part of Whole:             disk4
+
+   Volume Name:               EXAMPLE
+   Mounted:                   Yes
+   Mount Point:               /Volumes/EXAMPLE
+
+   File System Personality:   ExFAT
+   Type (Bundle):             exfat
+   Protocol:                  USB
+   Internal:                  No

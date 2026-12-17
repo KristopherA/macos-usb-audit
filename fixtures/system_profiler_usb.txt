@@ -1,0 +1,22 @@
+USB:
+
+    USB 3.1 Bus:
+
+      Host Controller Driver: AppleT8103USBXHCI
+
+        Example Stick:
+
+          Product ID: 0x5581
+          Vendor ID: 0x0781  (Example Corp)
+          Version: 1.00
+          Serial Number: 0000TEST0001
+          Speed: Up to 5 Gb/s
+          Manufacturer: Example Corp
+          Location ID: 0x01100000 / 1
+          Current Available (mA): 900
+          Current Required (mA): 224
+          Extra Operating Current (mA): 0
+
+    USB 3.1 Bus:
+
+      Host Controller Driver: AppleT8103USBXHCI

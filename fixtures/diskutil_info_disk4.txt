@@ -1,0 +1,11 @@
+   Device Identifier:         disk4
+   Device Node:               /dev/disk4
+   Whole:                     Yes
+   Device / Media Name:       Example Stick Media
+
+   Volume Name:               Not applicable (no file system)
+   Mounted:                   No
+
+   Protocol:                  USB
+   Internal:                  No
+   Removable Media:           Removable

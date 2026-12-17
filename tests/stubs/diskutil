@@ -1,0 +1,9 @@
+#!/bin/sh
+# Stub for diskutil(8): "list -plist" or "info ID".
+echo "diskutil $*" >> "$MUA_STUB_LOG"
+case ",${MUA_STUB_FAIL:-}," in *,diskutil,*) echo "diskutil: error" >&2; exit 1 ;; esac
+case "$1" in
+  list) cat "$MUA_FIX/diskutil_list.plist" ;;
+  info) [ -f "$MUA_FIX/diskutil_info_$2.txt" ] || exit 1; cat "$MUA_FIX/diskutil_info_$2.txt" ;;
+  *) exit 1 ;;
+esac

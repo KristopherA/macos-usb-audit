@@ -1,0 +1,9 @@
+   Device Identifier:         disk3
+   Device Node:               /dev/disk3
+   Whole:                     Yes
+   Device / Media Name:       AppleAPFSMedia
+
+   Volume Name:               Not applicable (no file system)
+   Mounted:                   No
+
+   Protocol:                  Apple Fabric
